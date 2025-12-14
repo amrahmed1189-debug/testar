@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفع طلب مستلزمات الفروع - الماجد للعود</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --gold:#c8a24a;
+      --gold2:#e2c16b;
+      --black:#0b0b0b;
+      --ink:#1d1d1d;
+      --muted:#6b6b6b;
+      --bg:#f6f6f6;
+      --card:#ffffff;
+      --line:#e9e3d2;
+      --ok:#1b5e20;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; padding:0;
+      background:var(--bg);
+      font-family:"Cairo", Tahoma, Arial, sans-serif;
+      color:var(--ink);
+      direction:rtl;
+    }
+    .wrap{max-width:860px;margin:26px auto;padding:0 14px;}
+    .sheet{
+      background:var(--card);
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 10px 30px rgba(0,0,0,.08);
+      border:1px solid rgba(200,162,74,.25);
+    }
+
+    /* Header */
+    .topbar{
+      background:linear-gradient(135deg, var(--black), #1b1b1b);
+      padding:22px 20px 18px;
+      position:relative;
+    }
+    .topbar:before{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        radial-gradient(900px 160px at 10% 10%, rgba(200,162,74,.20), transparent 60%),
+        radial-gradient(700px 140px at 90% 40%, rgba(226,193,107,.14), transparent 55%);
+      pointer-events:none;
+    }
+    .brand{
+      position:relative;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .logo{
+      width:58px;height:58px;border-radius:14px;
+      border:1px solid rgba(200,162,74,.45);
+      background:linear-gradient(145deg, rgba(200,162,74,.20), rgba(200,162,74,.06));
+      display:flex;align-items:center;justify-content:center;
+      color:var(--gold2);font-weight:900;letter-spacing:.5px;
+      flex:0 0 auto;
+    }
+    .title{
+      flex:1 1 auto;
+      text-align:center;
+      color:#fff;
+      line-height:1.2;
+      min-width:240px;
+    }
+    .title .company{font-size:18px;font-weight:800;color:var(--gold2);margin-bottom:4px;}
+    .title .doc{font-size:20px;font-weight:900;margin:0;}
+    .badge{
+      flex:0 0 auto;
+      color:#fff;
+      border:1px solid rgba(200,162,74,.45);
+      padding:8px 10px;border-radius:12px;
+      font-size:12.5px;background:rgba(255,255,255,.04);
+      white-space:nowrap;
+    }
+
+    /* Content */
+    .content{padding:22px 22px 10px;}
+    .salute{font-size:15.5px;margin:0 0 10px;}
+    .lead{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:14.5px;
+      line-height:1.95;
+    }
+    .hr{height:1px;background:linear-gradient(90deg, transparent, var(--line), transparent);margin:16px 0 18px;}
+
+    .steps{
+      border:1px solid rgba(200,162,74,.25);
+      border-radius:16px;
+      padding:14px 14px 8px;
+      background:linear-gradient(180deg, rgba(200,162,74,.06), transparent 60%);
+    }
+    .steps h3{
+      margin:0 0 10px;
+      font-size:15.5px;
+      display:flex;align-items:center;gap:10px;color:#111;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 0 4px rgba(200,162,74,.15);
+      flex:0 0 auto;
+    }
+
+    .list{margin:0;padding:0;list-style:none;}
+    .list li{
+      display:flex;gap:10px;align-items:flex-start;
+      padding:10px 10px;
+      border-radius:14px;
+      margin-bottom:8px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .num{
+      width:28px;height:28px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      background:rgba(200,162,74,.18);
+      border:1px solid rgba(200,162,74,.35);
+      color:#5b440e;
+      font-weight:900;
+      flex:0 0 auto;
+      line-height:1;
+    }
+    .txt{flex:1 1 auto;font-size:14.5px;line-height:1.9;color:#222;}
+    .chip{
+      display:inline-block;
+      padding:2px 10px;
+      border-radius:999px;
+      border:1px solid rgba(200,162,74,.35);
+      background:rgba(200,162,74,.10);
+      font-weight:800;
+      color:#2a2a2a;
+      white-space:nowrap;
+    }
+
+    /* Video */
+    .video{
+      margin-top:12px;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(200,162,74,.25);
+      background:#fff;
+    }
+    .video .row{
+      padding:14px;
+      display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    }
+    .video .icon{
+      width:44px;height:44px;border-radius:14px;
+      display:flex;align-items:center;justify-content:center;
+      background:linear-gradient(145deg, rgba(200,162,74,.22), rgba(200,162,74,.08));
+      border:1px solid rgba(200,162,74,.35);
+      color:#7a5b12;font-weight:900;flex:0 0 auto;
+    }
+    .video .meta{flex:1 1 auto;min-width:240px;}
+    .video .meta .label{font-weight:900;color:#111;margin-bottom:4px;font-size:14.5px;}
+    .video .meta .hint{color:var(--muted);font-size:13.5px;margin:0;line-height:1.7;}
+    .btn{
+      display:inline-block;
+      text-decoration:none;
+      color:#111;
+      font-weight:900;
+      border-radius:14px;
+      padding:10px 14px;
+      border:1px solid rgba(200,162,74,.55);
+      background:linear-gradient(135deg, var(--gold2), var(--gold));
+      box-shadow:0 8px 18px rgba(200,162,74,.22);
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); filter:saturate(1.05);}
+    .btn:active{transform:translateY(0);}
+
+    /* Footer */
+    .footer{padding:14px 22px 22px;color:var(--muted);font-size:14px;line-height:1.95;}
+    .signature{
+      margin-top:10px;
+      border-top:1px dashed rgba(200,162,74,.35);
+      padding-top:12px;
+      display:flex;align-items:flex-start;justify-content:space-between;
+      gap:12px;flex-wrap:wrap;
+    }
+    .sig-left{color:#111;font-weight:800;}
+    .sig-right{text-align:left;color:#888;font-size:12.5px;}
+    a{word-break:break-word}
+
+    @media (max-width:520px){
+      .logo{display:none}
+      .badge{width:100%;text-align:center}
+      .content{padding:18px 16px 8px}
+      .footer{padding:12px 16px 18px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="sheet">
+
+      <div class="topbar">
+        <div class="brand">
+          <!-- استبدل AM بشعار الشركة إن توفر رابط مباشر للصورة -->
+          <div class="logo">AM</div>
+
+          <div class="title">
+            <div class="company">شركة الماجد للعود</div>
+            <div class="doc">آلية رفع طلب مستلزمات الفروع عبر النظام</div>
+          </div>
+
+          <div class="badge">Branch Supplies Request</div>
+        </div>
+      </div>
+
+      <div class="content">
+        <p class="salute"><strong>السادة / فريق المبيعات</strong> &nbsp;&nbsp; <span class="chip">المحترمين</span><br>
+          تحية طيبة وبعد ،،،
+        </p>
+
+        <p class="lead">
+          نود إفادتكم بخطوات رفع طلب <strong>مستلزمات الفروع</strong> من خلال النظام، وذلك وفق التسلسل التالي:
+        </p>
+
+        <div class="hr"></div>
+
+        <div class="steps">
+          <h3><span class="dot"></span>خطوات رفع الطلب</h3>
+
+          <ul class="list">
+            <li>
+              <div class="num">1</div>
+              <div class="txt">الدخول على <strong>النظام</strong>.</div>
+            </li>
+
+            <li>
+              <div class="num">2</div>
+              <div class="txt">اختيار قائمة <strong>(الخصومات)</strong>.</div>
+            </li>
+
+            <li>
+              <div class="num">3</div>
+              <div class="txt">الضغط على خيار <strong>مستلزمات الفروع</strong>.</div>
+            </li>
+
+            <li>
+              <div class="num">4</div>
+              <div class="txt">الضغط على <strong>إضافة المنتج</strong>.</div>
+            </li>
+
+            <li>
+              <div class="num">5</div>
+              <div class="txt">تحديد المنتج المراد <strong>تعديل كميته</strong>.</div>
+            </li>
+
+            <li>
+              <div class="num">6</div>
+              <div class="txt">تكرار الخطوات حسب الحاجة عند تعديل كمية أكثر من منتج.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="video">
+          <div class="row">
+            <div class="icon">▶</div>
+            <div class="meta">
+              <div class="label">فيديو توضيحي لكيفية رفع الطلب</div>
+              <p class="hint">يرجى الاطلاع على الفيديو التالي واتباع الخطوات الموضحة لضمان رفع الطلب بشكل صحيح.</p>
+            </div>
+
+            <a class="btn" target="_blank" rel="noopener noreferrer"
+               href="https://almajed4oud-my.sharepoint.com/:v:/p/a_salamh/IQC4el3Ir_ecQI_d8JVwxCyqAa4Te2svM7lDSSptUVwbo50?e=wu3ebs&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D">
+              فتح الفيديو
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        نأمل الالتزام بما سبق لضمان سرعة تنفيذ الطلبات ودقة تحديث الكميات بالنظام.
+        <div class="signature">
+          <div class="sig-left">
+            وتفضلوا بقبول وافر الشكر والتقدير ،،،<br>
+            <span style="color:#111">شركة الماجد للعود</span>
+          </div>
+          <div class="sig-right">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
